@@ -1,0 +1,132 @@
+/* Glass Product Card - Glassmorphism */
+.glass-product-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(224, 216, 209, 0.3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.glass-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-product-card.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(18, 61, 43, 0.15);
+}
+
+.glass-product-image-wrapper {
+  position: relative;
+  aspect-ratio: 1.5;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.glass-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.glass-product-card:hover .glass-product-image {
+  transform: scale(1.05);
+}
+
+.glass-product-category {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-1);
+}
+
+.glass-product-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glass-product-farmer {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-2);
+}
+
+.glass-product-price {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.glass-product-actions {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.glass-wishlist-btn,
+.glass-cart-btn {
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.glass-wishlist-btn {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-text-primary);
+}
+
+.glass-wishlist-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.05);
+}
+
+.glass-wishlist-btn.filled {
+  color: var(--color-primary);
+}
+
+.glass-cart-btn {
+  background: rgba(18, 61, 43, 0.1);
+  color: var(--color-primary);
+  border: 1px solid rgba(18, 61, 43, 0.3);
+}
+
+.glass-cart-btn:hover {
+  background: rgba(18, 61, 43, 0.15);
+  border-color: var(--color-primary);
+}
+
+.glass-cart-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .glass-product-card {
+    transition: none !important;
+  }
+  .glass-product-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

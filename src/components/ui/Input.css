@@ -1,0 +1,54 @@
+.ks-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.ks-input-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.ks-input-field {
+  width: 100%;
+  padding: 0.6875rem 0.875rem;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ks-input-field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.ks-input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(23, 77, 50, 0.12);
+}
+
+.ks-input-field--error {
+  border-color: var(--color-error);
+}
+
+.ks-input-field--error:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(220, 69, 69, 0.12);
+}
+
+.ks-input-field:disabled {
+  background-color: #eef1ec;
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+.ks-input-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+}

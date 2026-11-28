@@ -1,0 +1,58 @@
+import { motion } from 'framer-motion';
+import { ShoppingCartPlus, Truck, Gift, CheckCircle, X } from 'lucide-react';
+import { CartContext } from '../../context/CartContext';
+import './Checkout.css';
+
+const OrderSummary = ({ subtotal, delivery, discount, total, formattedSubtotal, formattedTotal }) => {
+  const { items } = useContext(CartContext);
+
+  return (
+    <motion.div
+      className="order-summary-card"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <h2>Order Summary</h2>
+
+      {/* Subtotal */}
+      <div className="summary-item">
+        <span>Subtotal</span>
+        <span>{formattedSubtotal}</span>
+      </div>
+
+      {/* Delivery Charges */}
+      <div className="summary-item">
+        <span>Delivery Charges</span>
+        <span>₹{delivery}</span>
+      </div>
+
+      {/* Discount */}
+      {discount > 0 ? (
+        <div className="summary-item discount-item">
+          <span>Discount</span>
+          <span>-₹{discount}</span>
+        </div>
+      ) : (
+        <div className="summary-item" style={{ display: 'none' }} />
+      )}
+
+      {/* Total */}
+      <div className="summary-item final-item">
+        <span>Total</span>
+        <span>{formattedTotal}</span>
+      </div>
+
+      {/* Cart count info */}
+      {items && items.length > 0 ? (
+        <div className="cart-count-info">
+          <span>
+            <ShoppingCartPlus size={14} /> {items.length} items
+          </span>
+        </div>
+      ) : null}
+    </motion.div>
+  );
+};
+
+export default OrderSummary;
